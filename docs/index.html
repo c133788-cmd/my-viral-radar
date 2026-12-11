@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>oilart competitors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>oilart competitors<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "DfWIDowm_mr", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Extraordinary Accumulation & Layering in 1/12 Scale ~ \n\n Unlike sterile miniature displays, Ronan-Jim Sévellec excels at organized clutter—stacked folded linens, jars packed tight on shelves, and various provisions layered together to create an authentic, lived-in atmosphere.\nRead more on the blog (link in bio)\n#RonanJimSevellec #LeRelais #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureMaking #FineMiniatures #ArtisanMiniatures #MiniatureCommunity #ShadowboxArt #MiniatureKitchen #DollhouseDIY #MasterStudy #HandmadeMiniatures #MiniatureCollector #MiniatureInteriors #PortraitsAndMiniaturesByNC", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 展示微缩作品细节 → 对比常规作品的冷冰冰 → 呈现有烟火气的生活美学\n为什么火: 精准切中微缩艺术爱好者的审美痛点，通过极致细节和“有生活气”的乱展现高级感\n改编角度: 拍莆田画师手绘油画时，特写颜料堆叠、画笔勾勒猫咪毛发的细节，强调“这不是冰冷的印刷品，是纯手绘的活生生质感”", "my": "Turn a favorite photo into a hand-painted oil painting.\n\nMost people think custom art takes months of waiting and complicated explanations.\n\nThey think you need to find a local studio and spend a fortune on custom framing.\n\nActually, you only need to share a photo and choose your size and finish.\n\nFirst, turn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil portrait.\n\nSecond, choose your size and finish from options like rolled canvas, stretched canvas, or floating frame.\n\nThird, a 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\n\nBefore this, people wanted custom portraits of their pets or family, but worried about complicated orders and hidden costs.\n\nNow, you can get a hand-painted oil painting made to order without leaving your home.\n\nShare the artwork, dimensions, and destination you have in mind through our website.", "tags": "RonanJimSevellec, LeRelais, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureMaking, FineMiniatures, ArtisanMiniatures, MiniatureCommunity, ShadowboxArt, MiniatureKitchen, DollhouseDIY, MasterStudy, HandmadeMiniatures, MiniatureCollector, MiniatureInteriors, PortraitsAndMiniaturesByNC", "bait": false, "type": "Image", "likes": 95, "comments": 5, "er": 3.53, "followers": 2829, "date": "2026-11-05", "url": "https://www.instagram.com/p/DfWIDowm_mr/", "video": false, "ratio": 0, "score": 3.89, "status": "未处理", "x": 3.1}, {"id": "DfAcLu6mlPq", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "For my very first Master Study, I am exploring the breathtaking work of French artist Ronan-Jim Sévellec and his legendary “Le Relais” series. Looking at scenes like this French kitchen, I’m not just admiring the incredible textures, weathered plaster, and aged cast-iron stove—I’m breaking down how I can recreate them myself. \nJPG\n+ 1\n\nOn a quick studio update note: I’ve just received two new exciting commissions—one custom portrait and one custom shadowbox! Because of this, my workbench is extra busy, but I promise to update the master study posts and tutorials as soon as I catch a free moment.\n\n✨ Want to follow along and learn the techniques with me? Head to the link in my bio to read my full introductory blog post and catch my latest tutorial on building a rustic farmhouse shelf from scratch!\n\n#MasterStudy #RonanJimSevellec #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureTutorials #MiniatureMaking #FineMiniatures #ArtisanMiniatures #MiniatureCommunity #ShadowboxArt #HandmadeM", "transcript": "", "brk": "Hook类型: 幕后创作与致敬经典\n结构: 展示临摹大师作品细节 → 分享近期客户订单忙碌状态 → 引导点击主页看教程\n为什么火: 通过展示高超的手工细节和真实的艺术家工作状态，自然建立专业度与稀缺感\n改编角度: 拍莆田画师手绘油画的局部特写（如毛发、质感），展示“今天又在为澳美客户赶定制宠物油画”", "my": "Turn a favorite photo into a hand-painted oil portrait.\n\nYou might think custom art takes months of waiting or a huge budget. \nYou think you need to find an expensive local studio to get a real painting on canvas. \n\nActually, it is much simpler than that. \nYou just need the right photo of your pet or a meaningful space. \n\nChoose your size and finish. \nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas. \nThe painting you order is hand-painted to order by skilled artists. \n\nShare the artwork, dimensions, and destination you have in mind. \nHand-painted brushwork and colors viewed on different screens can vary. \nThis keeps the art authentic and true to hand-painted work. \n\nBefore, you kept favorite photos tucked away on your phone screen. \nNow, you can turn those meaningful places and pets into a hand-painted oil painting on canvas. \n\nShare the artwork, dimensions, and destination you have in mind to get started. \nHead to the link in our bio to choose your size and finish.", "tags": "MasterStudy, RonanJimSevellec, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureTutorials, MiniatureMaking, FineMiniatures, ArtisanMiniatures, MiniatureCommunity, ShadowboxArt, HandmadeMiniatures", "bait": false, "type": "Image", "likes": 102, "comments": 1, "er": 3.64, "followers": 2829, "date": "2026-10-27", "url": "https://www.instagram.com/p/DfAcLu6mlPq/", "video": false, "ratio": 0, "score": 3.71, "status": "未处理", "x": 2.9}, {"id": "DfqVPiKA2BH", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Step inside the meticulous, beautiful world of miniatures with me! 🤎 Exploring the breathtaking work of French artist Ronan-Jim Sévellec and his legendary \"Le Relais\" 1/12 scale build. A true feast for the eyes. \n✨ Want to see more of his work - head over to my blog! #MasterStudy #RonanJimSevellec #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureTutorials #MiniatureMaking #FineMiniatures #ArtisanMiniatures #MiniatureCommunity #ShadowboxArt #HandmadeMiniatures", "transcript": "", "brk": "Hook类型: 视觉奇观/微观世界美学展示\n结构: 引入沉浸式微观世界 → 展示大师级细节特写 → 引导前往博客看更多\n为什么火: 利用极度精致的手工细节和微缩场景，瞬间触发观众的猎奇心与视觉治愈感\n改编角度: 展示莆田画师纯手工绘制宠物油画的近景细节与调色过程，凸显油画质感与匠人温度", "my": "Turn a favorite photo of your dog or cat into a hand-painted oil portrait on canvas.\n\nMost people think custom artwork for the living room takes weeks of waiting or costs a fortune from a local gallery.\n\nThey assume you need an interior designer or a professional photo shoot just to get something meaningful on the wall.\n\nActually, it is much simpler than that.\n\nChoose your size and finish for your pet portrait. A 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\n\nShare the artwork, dimensions, and destination you have in mind. The painting you order is hand-painted to order by our studio artists in Putian.\n\nSelect how you want it finished, whether rolled canvas, stretched canvas, or with a floating frame. Hand-painted brushwork and colors viewed on different screens can vary, giving you an authentic handmade piece.\n\nPreviously, people spent months looking for meaningful spaces art and still could not find the exact size or style they wanted for their room.\n\nNow, you can turn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil painting that fits your exact space.\n\nShare the artwork, dimensions, and destination you have in mind to start your custom portrait today.", "tags": "MasterStudy, RonanJimSevellec, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureTutorials, MiniatureMaking, FineMiniatures, ArtisanMiniatures, MiniatureCommunity, ShadowboxArt, HandmadeMiniatures", "bait": false, "type": "Image", "likes": 59, "comments": 3, "er": 2.19, "followers": 2829, "date": "2026-11-13", "url": "https://www.instagram.com/p/DfqVPiKA2BH/", "video": false, "ratio": 0, "score": 2.4, "status": "未处理", "x": 1.9}, {"id": "DfvFJTTiJh1", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Examining work of this caliber always leaves you wondering: how much time does this brilliant artist spend creating these breathtaking scenes? How much does he fabricate entirely from scratch, and does he ever repurpose everyday found items? Every square inch tells a story, inviting us to slow down and appreciate the staggering depth of miniature craftsmanship.\n✨ Want to see more of his work - head over to my blog at https://Portraits-by-Nc.com! If you love hunting down tiny details as much as I do, check out the \"Get the Look\" section below the post to find similar props and pieces for your own builds.\n\n👇 What is your favorite piece in this vignette?\n\n#MasterStudy #RonanJimSevellec #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureTutorials #MiniatureMaking #FineMiniatures #ArtisanMiniatures #MiniatureCommunity #ShadowboxArt #HandmadeMiniatures", "transcript": "", "brk": "Hook类型: 悬念与赞叹\n结构: 局部特写展示 → 灵魂发问创作细节 → 引导访问博客看全貌\n为什么火: 通过极其精致的微观细节和大师手艺引发好奇，让人忍不住驻足观看。\n改编角度: 拍莆田画师手绘油画的全过程特写（特别是宠物毛发和眼神的细节），引发观众对纯手工温度的赞叹。", "my": "Turn a favorite photo of your dog or cat into a hand-painted oil portrait on canvas.\n\n很多家里养宠物的人以为，要把毛孩子做成挂墙油画，必须去找很贵的本地画廊，或者花大把时间去沟通复杂的细节。\n\n其实不是。\n\n真正的方法是直接从手机相册里挑一张照片。\n\n第一步，选一张你最喜欢的宠物照片。\n挑一张狗狗或猫咪眼神清楚、光线好的照片。\n不用挑背景太完美的照片，画师会帮你处理画面。\n这样能省下很多挑选和修图的时间。\n\n第二步，选择你需要的尺寸和做法。\n单只狗或单只猫的尺寸是 30×40 厘米。\n价格是 US$119 起，选择卷布的款式。\n这样你就能根据家里墙面的大小直接决定。\n\n第三步，把照片发过来。\n告诉我们你想要的尺寸和目的地。\n我们会把照片交由莆田工作室的画师手工画出来。\n这样你就能在家里的墙上看到熟悉的身影。\n\n以前想要一幅定制的宠物油画，不知道去哪里找靠谱的画师，也不知道价格到底是多少。\n现在只要把照片发给我们，选择合适的尺寸，就能拥有一幅属于你自己的手绘油画。\n\nShare the artwork, dimensions and destination you have in mind.", "tags": "MasterStudy, RonanJimSevellec, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureTutorials, MiniatureMaking, FineMiniatures, ArtisanMiniatures, MiniatureCommunity, ShadowboxArt, HandmadeMiniatures", "bait": false, "type": "Carousel", "likes": 57, "comments": 0, "er": 2.01, "followers": 2829, "date": "2026-11-14", "url": "https://www.instagram.com/p/DfvFJTTiJh1/", "video": false, "ratio": 0, "score": 2.01, "status": "未处理", "x": 1.6}, {"id": "De9oIVkFK_u", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Step into the meticulous, beautiful world of miniatures with me! 🤎\n\nFor my very first Master Study, I am exploring the breathtaking work of French artist Ronan-Jim Sévellec and his legendary “Le Relais” series. Looking at scenes like this French kitchen, I’m not just admiring the incredible textures, weathered plaster, and aged cast-iron stove—I’m breaking down how I can recreate them myself.\n\nOver the coming weeks, I’ll be diving into macro details, sharing step-by-step tutorials on crafting miniature props from scratch, and bringing a touch of historic artisan charm into my own shadowboxes.\n\n✨ Want to follow along and learn the techniques with me? Head to the link in my bio to read my full introductory blog post and catch my latest tutorial on building a rustic farmhouse shelf from scratch!\n\n#MasterStudy #RonanJimSevellec #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureTutorials #MiniatureMaking #FineMiniatures #ArtisanMiniatures #MiniatureCommunity #ShadowboxArt #HandmadeMini", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 展示大师作品细节 → 拆解自己如何复刻 → 引导关注看后续教程\n为什么火: 通过致敬知名艺术家的微缩经典细节，精准吸引了手工和艺术爱好者。\n改编角度: 拍莆田画师如何一笔一划手绘还原宠物照片的微观细节，主打全网独家纯手工质感。", "my": "Turn a favorite photo of your dog or cat into a hand-painted oil portrait on canvas.\n\nMost people think getting a real oil painting of their pet takes weeks of searching for the right artist or spending a fortune on custom work.\n\nYou do not need to guess how an artist works or look for someone local to paint your pet from a live sitting.\n\nChoose your size and finish based on what fits your room and your budget.\n\nShare the artwork, dimensions and destination you have in mind with us.\n\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\n\nHand-painted brushwork and colours viewed on different screens can vary, which makes each piece unique.\n\nTurn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil painting.\n\nPersonal portraits. Meaningful spaces.\n\nChoose your size and finish to get started today.", "tags": "MasterStudy, RonanJimSevellec, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureTutorials, MiniatureMaking, FineMiniatures, ArtisanMiniatures, MiniatureCommunity, ShadowboxArt, HandmadeMiniatures", "bait": false, "type": "Image", "likes": 38, "comments": 2, "er": 1.41, "followers": 2829, "date": "2026-10-26", "url": "https://www.instagram.com/p/De9oIVkFK_u/", "video": false, "ratio": 0, "score": 1.56, "status": "未处理", "x": 1.2}, {"id": "DgB317Jg2H1", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Slowly, layer by layer, this vintage family portrait is coming together on my easel.I’ve been taking my time bringing out the warmth, expressions, and quiet nostalgia of this older photograph—and I have to admit, the little boy’s outfit gave me a run for my money! Getting the plaid pattern, crisp folds, and sweet bow tie to read just right took plenty of patience and fine brushwork, especially alongside his parents’ expressions and classic styling.Still more refining ahead before I call it finished, and I can’t wait to show you how it looks when the last touches are in. What part of a portrait always tests your patience the most?#CustomOilPortrait #VintageFamilyPhoto #OilPortraitInProgress #WorkInProgress #HandPaintedPortrait #PortraitArtist #TraditionalOils #HeirloomArt #StudioLife #CustomPortraits", "transcript": "", "brk": "Hook类型: 过程展示+悬念\n结构: 画布起稿/上色细节 → 坦白创作难点(格子衣服考验耐心) → 预告最终效果并抛出互动问题\n为什么火: ASMR式的画画过程极具治愈感，细节特写和真诚的创作分享拉近了与观众的距离\n改编角度: 拍莆田画师手绘宠物油画的过程，特写毛发和眼神的刻画细节，展示US$119纯手工的高级质感", "my": "Turn a favorite photo into a hand-painted oil painting.\n\nMost people think getting a custom portrait means waiting months or dealing with complicated design processes.\n\nActually, it only takes a few clear steps to bring an older photograph or a favorite picture onto canvas.\n\nFirst, choose your size and finish.\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nYou can also select stretched canvas or floating frame options depending on your room.\nThis lets you match the canvas directly to your space without guessing.\n\nSecond, share the artwork, dimensions, and destination you have in mind.\nOur studio in Putian handles the hand-painted brushwork from your chosen photo.\nYou do not need to worry about complex digital tools or design drafts.\nThis keeps the entire process simple and clear from the start.\n\nThird, review the final look before it ships to your door.\nHand-painted brushwork and colors viewed on different screens can vary slightly.\nWe make sure every detail reflects the character of your original picture.\nThis gives you a meaningful piece ready to hang on your wall.\n\nBefore, people kept old family photos and favorite pet pictures hidden away in phone albums or dusty drawers.\nNow, those same memories turn into hand-painted oil portraits that brighten meaningful spaces.\n\nChoose your size and finish to start your custom portrait today.\nTurn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil painting.", "tags": "CustomOilPortrait, VintageFamilyPhoto, OilPortraitInProgress, WorkInProgress, HandPaintedPortrait, PortraitArtist, TraditionalOils, HeirloomArt, StudioLife, CustomPortraits", "bait": false, "type": "Video", "likes": 27, "comments": 4, "er": 1.1, "followers": 2829, "date": "2026-11-22", "url": "https://www.instagram.com/p/DgB317Jg2H1/", "video": true, "ratio": 0, "score": 1.38, "status": "未处理", "x": 1.1}, {"id": "DfQ6UP-koK_", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Capturing that timeless, weathered warmth in 1:12 scale! Recreating the cozy, lived-in vibes of a vintage French country kitchen is all about layering textures—from rustic wood tones to aged plaster and patina.\n\nCurious about the techniques behind achieving this authentic, time-worn look? Head over to the blog for full insights and a closer look at the process!\n\n#Miniatures #DollhouseMiniatures #VintageKitchen #MiniatureMaking #MasterStudy #DollhouseDIY #MiniatureArtist #DollhouseDecor #HandmadeMiniatures #PortraitsAndMiniaturesByNC", "transcript": "", "brk": "Hook类型: 痛点直击/工艺展示\n结构: 痛点引入(复刻复古温暖) → 细节展示(微缩模型层叠质感) → 引导行动(看博客学技巧)\n为什么火: 用极度精致的手工微缩细节和复古质感，瞬间吸引追求手作美学的精准粉丝。\n改编角度: 拍莆田画师手绘油画的特写，展示油画颜料的立体肌理和宠物毛发的细节，强调纯手工定制的质感。", "my": "Turn a favorite photo into a hand-painted oil portrait.\n\nYou think you need to keep photos sitting on your phone or hidden in a drawer forever.\n\nYou do not.\n\nTurn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil painting.\n\nChoose your size and finish.\n\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\n\nShare the artwork, dimensions and destination you have in mind.\n\nPersonal portraits. Meaningful spaces.\n\nHand-painted brushwork and colours viewed on different screens can vary.\n\nThe painting you order is hand-painted.\n\nShare the artwork, dimensions and destination you have in mind.", "tags": "Miniatures, DollhouseMiniatures, VintageKitchen, MiniatureMaking, MasterStudy, DollhouseDIY, MiniatureArtist, DollhouseDecor, HandmadeMiniatures, PortraitsAndMiniaturesByNC", "bait": false, "type": "Image", "likes": 36, "comments": 0, "er": 1.27, "followers": 2829, "date": "2026-11-03", "url": "https://www.instagram.com/p/DfQ6UP-koK_/", "video": false, "ratio": 0, "score": 1.27, "status": "未处理", "x": 1.0}, {"id": "Dfuznf2mreb", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "When looking over the detailed spice rack, my artist's eye immediately notices how Sévellec brilliantly juxtaposes complementary colors to create a maximum pop effect. Surprisingly, despite the overall distressed environment, there is a pristine sharpness to this little vignette that makes those color choices sing. True to his signature style, these scenes are packed with an incredible abundance of objects, tools, and weathered rags strewn around here and there.\n\n✨ Want to see more of his work - head over to my blog! #MasterStudy #RonanJimSevellec #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureTutorials #MiniatureMaking #FineMiniatures #ArtisanMiniatures #MiniatureCommunity #ShadowboxArt #HandmadeMiniatures", "transcript": "", "brk": "Hook类型: 专家视角痛点直击\n结构: 局部特写特异点 → 艺术拆解色彩与细节 → 引导至博客观看全貌\n为什么火: 用专业独特的艺术视角解读微观细节，瞬间提升作品的高级感与稀缺性\n改编角度: 拍摄莆田画师手绘宠物油画的极近距离特写，用专业画师口吻拆解如何用油画笔触完美还原宠物眼神的灵动与毛发质感", "my": "Turn a favorite photo into a hand-painted oil portrait.\n\nMost people think custom art takes months of waiting and complicated explanations.\n\nThe painting you order is hand-painted.\n\nChoose your size and finish.\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nThe brushwork brings out the details of your pet from your photo.\nYou get a personal canvas ready to frame.\n\nShare the artwork, dimensions, and destination you have in mind.\nTwo pets cost US$144.\nA pet plus an owner costs US$164.\nYou tell us what you want on the canvas.\n\nHand-painted brushwork and colours viewed on different screens can vary.\nThe finished piece shows the actual texture of oil on canvas.\nEvery detail comes from the photo you provide.\n\nBefore this, you had only digital photos stuck on a phone screen.\nNow, you have a hand-painted oil portrait hanging on your wall.\n\nChoose your size and finish.\nShare the artwork, dimensions, and destination you have in mind.", "tags": "MasterStudy, RonanJimSevellec, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureTutorials, MiniatureMaking, FineMiniatures, ArtisanMiniatures, MiniatureCommunity, ShadowboxArt, HandmadeMiniatures", "bait": false, "type": "Image", "likes": 29, "comments": 2, "er": 1.1, "followers": 2829, "date": "2026-11-14", "url": "https://www.instagram.com/p/Dfuznf2mreb/", "video": false, "ratio": 0, "score": 1.24, "status": "未处理", "x": 1.0}, {"id": "DfQHL69GugE", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Now that the rustic kitchen wall shelf is finished, it’s time for the best part: styling it with decorative touches! How adorable are these tiny ginger roots?\n\nHead over to the blog for the full step-by-step tutorial on how to build and finish your own rustic kitchen shelf.\n\n#Miniatures #MiniatureFood #DollhouseMiniatures #MiniatureKitchen #RusticKitchen #MiniatureArt #TinyArt #MiniatureMaking #DollhouseDIY #MiniatureTutorial #PortraitsAndMiniaturesByNC", "transcript": "", "brk": "Hook类型: 痛点直击 / 视觉反差\n结构: 空间完工展示 → 细节特写（迷你生姜） → 引导去博客看教程\n为什么火: 利用极致微缩工艺的视觉反差和治愈感，瞬间抓住喜欢精致生活的用户眼球\n改编角度: 拍莆田画师手绘宠物油画的超近景细节，强调每一笔都是独一无二的手工温度，吸引美澳铲屎官", "my": "Turn a favorite photo into a hand-painted oil painting.\n\nMost people think decorating a blank wall takes a lot of time.\nThey believe they have to spend weeks searching for the right art piece.\n\nActually, it is much simpler than that.\nYou do not need to buy mass-produced prints from furniture stores.\n\nChoose your size and finish.\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nYou can get a custom piece made just for your space.\nHand-painted brushwork and colours viewed on different screens can vary.\n\nShare the artwork, dimensions and destination you have in mind.\nOur studio in Putian will handle the rest of the work.\nEvery single painting is hand-painted by skilled artists.\n\nTurn a favourite photo of your dog or cat into a hand-painted oil portrait on canvas.\nPersonal portraits make meaningful spaces in your home.\n\nBefore this, blank walls stayed empty for months because nothing felt personal.\nNow, a custom hand-painted portrait brings your favorite memory right onto the wall.\n\nShare the artwork, dimensions and destination you have in mind.", "tags": "Miniatures, MiniatureFood, DollhouseMiniatures, MiniatureKitchen, RusticKitchen, MiniatureArt, TinyArt, MiniatureMaking, DollhouseDIY, MiniatureTutorial, PortraitsAndMiniaturesByNC", "bait": false, "type": "Image", "likes": 25, "comments": 2, "er": 0.95, "followers": 2829, "date": "2026-11-02", "url": "https://www.instagram.com/p/DfQHL69GugE/", "video": false, "ratio": 0, "score": 1.1, "status": "未处理", "x": 0.9}, {"id": "Df7dx_0gL6b", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Something definitely got lost in translation here, or the AI was on crack, because I’m staring at a block of cheese literally labeled \"bullshit\" and a jar of content that will make you bloat! Look, I love a good rustic miniature kitchen shelf full of vintage jars, flour tins, and cozy little details, but spreading that on a cracker takes a leap of faith I’m not quite ready for! Recently I have had a lot of shadow box or diorama inquiries of people sending me AI-generated stuff and asking if I can make it for them. In one I had to point out that the shoes are the same size as the car and that there is no way a box would close if an element of a certain size is on the inside cover. Are you also experiencing this? Once I explain the other side goes quiet - and it's valuable time lost on my end!\n#LostInTranslation #AIFails #FunnyMiniatures #MiniatureHumor #WeirdAI #DairyHumor #SlideForALaugh #Miniatures #MiniatureArt #ShadowBox #DioramaLife #TinyThings #MiniatureKitchen #DollhouseMiniature", "transcript": "", "brk": "Hook类型: 痛点直击与吐槽\n结构: 吐槽AI生成的离谱定制需求 → 解释手工定制的物理局限性 → 引导评论区同行共鸣\n为什么火: 精准踩中手艺人被AI离谱设计折磨的痛点，引发同行强烈的身份共鸣和抱团吐槽\n改编角度: 吐槽客户拿AI生成的“不可能完成的宠物油画”来定制，用真人手绘的质感降维打击AI", "my": "Turn a favorite photo into a hand-painted oil portrait.\n\n很多人以为，只要拿着一张 AI 生成的照片，就能直接去找画师画成油画挂在墙上。\n\n其实不是，AI 生成的画面常常藏着很多不合理的地方，比如比例错乱或者光影根本不对。\n\n分享三个把照片变成真实油画的方法。\n\n第一，选择你最喜欢的照片。找一张你手机里拍得最清晰的照片，比如你家里的宠物或者有意义的场所。手绘油画需要看清楚细节，照片越清楚画出来的效果越好。\n\n第二，确定好尺寸和做法。你可以根据家里墙面的大小来挑选，比如单只狗的肖像可以选 30 乘以 40 厘米的尺寸。做法有卷布和绷框可以挑选，价格从美金 119 元开始起算。\n\n第三，把你的想法发给我们。把照片、尺寸和你想挂的地方发过来，我们的画师就会开始进行手绘。手绘的笔触和颜色在不同的屏幕上看可能会有些微的差异。\n\n以前很多人拿着 AI 的图来问，最后发现画面根本没办法直接画出来，白白浪费了时间。\n\n现在你可以直接把喜欢的照片发给我们。\n\nShare the artwork, dimensions and destination you have in mind.", "tags": "LostInTranslation, AIFails, FunnyMiniatures, MiniatureHumor, WeirdAI, DairyHumor, SlideForALaugh, Miniatures, MiniatureArt, ShadowBox, DioramaLife, TinyThings, MiniatureKitchen, DollhouseMiniatures, HandcraftedMiniatures", "bait": false, "type": "Video", "likes": 15, "comments": 5, "er": 0.71, "followers": 2829, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df7dx_0gL6b/", "video": true, "ratio": 0, "score": 1.06, "status": "未处理", "x": 0.8}, {"id": "DfnxRFAAVtf", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "New Blog Post > Step inside Ronan-Jim Sévellec's breathtaking Le Relais Series 3 miniature kitchen. Explore the master miniaturist's brilliant color theory, meticulous weathering, and storytelling detail.\n\n#Ronan-Jim Sévellec #MiniatureArt #112scale #diorama", "transcript": "", "brk": "Hook类型: 视觉震撼/极致细节展示\n结构: 微缩模型特写 → 细腻工艺拆解 → 触动人心的情感共鸣\n为什么火: 利用极致的微缩手工艺和逼真细节制造视觉冲击，精准吸引手作与艺术爱好者停留。\n改编角度: 展示莆田画师手绘宠物油画的放大微距镜头和毛发细节，直击海外宠物主对高还原度与纪念意义的追求。", "my": "Turn a favorite photo into a hand-painted oil portrait.\n\nYou think you need to find an expensive local studio or spend months searching for the right artist to turn your favorite photo into a real painting.\n\nThe painting you order is hand-painted.\n\nChoose your size and finish. A 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas. You can pick rolled canvas, stretched canvas, or a floating frame with black, dark wood, or light wood.\n\nShare the artwork, dimensions, and destination you have in mind. You send your favorite photo, meaningful place, or your room's colors, and the artists in Putian start painting.\n\nHand-painted brushwork and colors viewed on different screens can vary. This is normal because every single brushstroke is painted by hand for your order.\n\nBefore, you kept your favorite photos of your dog, cat, or family stuck inside your phone or laptop screen, and your walls stayed empty.\n\nNow, you turn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil painting on canvas.\n\nShare the artwork, dimensions, and destination you have in mind. Personal portraits. Meaningful spaces.", "tags": "Ronan, MiniatureArt, 112scale, diorama", "bait": false, "type": "Image", "likes": 23, "comments": 1, "er": 0.85, "followers": 2829, "date": "2026-11-12", "url": "https://www.instagram.com/p/DfnxRFAAVtf/", "video": false, "ratio": 0, "score": 0.92, "status": "未处理", "x": 0.7}, {"id": "Decv0c_zwYl", "tracker": "oilart competitors 竞对", "competitor": "christianchapmanart", "caption": "Behold the power & METAL of…METALLICA🤘🏿🤘🏿Original artworks & fineart prints available here: https://christianchapmanart.com/collections/metallica #metalmusic #metallica #jameshetfield #christianchapmanart #heavymetal", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 展示狂热粉丝的经典音乐元素/肖像 → 呈现纯手工绘画的匠心细节 → 引导购买原作或印刷品\n为什么火: 精准精准击中特定垂直圈层（如重金属乐迷）的情感共鸣，将热爱转化为实体艺术品。\n改编角度: 针对海外爱宠人士，展示把猫狗照片纯手工画成质感油画的过程，激发主人的情感共鸣与晒宠欲。", "my": "Turn your favorite photo of a pet into a hand-painted oil portrait.\n\nMost people think a custom painting for the living room takes months of waiting and costs a fortune.\n\nThe painting you order is hand-painted.\n\nChoose your size and finish for your space.\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nHand-painted brushwork and colours viewed on different screens can vary.\n\nTurn a favorite photo, a meaningful place, or your room's colors into a hand-painted oil painting.\nChoose your size and finish.\nCustom dimensions by quote.\n\nWORLDART offers hand-painted oil portraits from your photos and made-to-order oil paintings on canvas.\nPersonal portraits. Meaningful spaces.\n\nShare the artwork, dimensions and destination you have in mind.\nPersonal portraits. Meaningful spaces.", "tags": "metalmusic, metallica, jameshetfield, christianchapmanart, heavymetal", "bait": false, "type": "Video", "likes": 39, "comments": 4, "er": 0.77, "followers": 5582, "date": "2026-10-13", "url": "https://www.instagram.com/p/Decv0c_zwYl/", "video": true, "ratio": 0, "score": 0.91, "status": "未处理", "x": 1.1}, {"id": "Dge2OfCqIn1", "tracker": "oilart competitors 竞对", "competitor": "christianchapmanart", "caption": "“Wonder through the golden fields,\nOver the ancient bridge, & past the mystic pond where a story unfolds.\nA band with a folklore of music often played here with tales & poetry of Tolkien.\nBehold the ‘Empyrean of Zeppelin’ an artistic vision of other worldly, heavenly psychedelia.” \n\t⁃\tChristian Chapman \n\n‘Empyrean of Zeppelin’ 200x145cm\n(79x57”) acrylic airbrush on canvas. \nThis the largest art piece Christian has ever created of Led Zeppelin. An honest authentic tribute to the world’s greatest rock band of all time. One of one collectors piece with exquisite ornate details truly personifying Plant, Page, Bonham & Jones. \n\nView more here: \n\nhttps://christianchapmanart.com/collections/musician-original-paintings/products/empyrean-of-zeppelin", "transcript": "If the sun refused to shine I would still be loving you The mountains clumbled to the sea There would still be you and me I would still be loving you The mountains clumbled to the sea There would still be you and me I would still be loving you The mountains clumbled to the sea There would still be you and me I would still be loving you", "brk": "Hook类型: 情感共鸣\n结构: 经典老歌引出画面 → 局部细节特写 → 展示巨幅成品与质感\n为什么火: 用传奇乐队经典歌词瞬间击中特定粉丝群体，实现强情绪共鸣\n改编角度: 播放宠物生前最喜欢的BGM或伴随主人声音，特写莆田画师手绘猫狗肖像的细腻笔触与质感", "my": "Turn a favorite photo into a hand-painted oil painting.\n\n很多朋友想把家里的一面空墙挂上油画，以为只能去买那种机器印出来的流水线画作。\n\n其实不是，那样的画布没有一点手工的温度。\n\n选择你想要的尺寸和规格。\nWORLDART 提供手绘油画。\n卷布或者绷框都有。\n把你的照片发给我们。\n\n单只宠物油画。\n30乘40厘米大小。\n起价是119美元。\n由莆田工作室的画师手工画出来。\n\n风景或者抽象现成画作。\n也可以在网站上直接挑选。\n价格从119美元开始。\n挂在客厅或者卧室都很合适。\n\n以前看照片觉得只是手机里的一个文件。\n现在可以变成墙上一幅真正的油画。\n手绘的笔触和颜色每天都能看见。\n\n访问我们的网站。\n查看全部尺寸和价格。", "tags": "", "bait": false, "type": "Video", "likes": 27, "comments": 7, "er": 0.61, "followers": 5582, "date": "2026-12-03", "url": "https://www.instagram.com/p/Dge2OfCqIn1/", "video": true, "ratio": 0, "score": 0.86, "status": "未处理", "x": 1.1}, {"id": "Df_SFK2lM2w", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Sometimes the best miniature studio supplies aren’t found in the paint aisle—they’re hiding in your vanity drawer! 💅✨\n\nI’ve been working away on the 1:24 scale exterior lamps for my latest custom storefront shadow box. To get the exact vintage shape I wanted, I custom-designed and 3D-printed each fixture from scratch.\n\nHere are two studio secrets behind this tiny detail:\n💡 The Lighting Trick: Instead of wiring inside the tiny shades, the warm glow comes from a discreet pinpoint hole tucked right underneath each lamp—giving the illusion that the lights are actually switched on!\n🎨 The Paint Hack: To get that glossy, enameled burgundy metal look without brush strokes, I used a deep burgundy nail polish. Because nail polish is naturally self-leveling, it dries to a glass-smooth finish on tiny 3D prints.\n\n#miniatures #dollhousehobby #coffeeshops", "transcript": "", "brk": "Hook类型: 意料之外的妙招/痛点直击\n结构: 痛点引入(找复古灯具难) → 独家秘诀(3D打印+美甲油平整技巧) → 完美呈现效果\n为什么火: 用冷门但极其惊艳的跨界小技巧(美甲油当漆)打破常规认知,引发手作圈共鸣与好奇\n改编角度: 拍莆田画师如何用特殊调色技巧处理宠物毛发的高光,揭秘纯手工油画质感的幕后细节", "my": "Turn a favorite photo into a hand-painted oil portrait.\n\nYou think custom oil paintings for your home need to take months of waiting and cost thousands of dollars.\n\nThe painting you order is hand-painted.\n\nChoose your size and finish.\nA 30 × 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nThe artwork is hand-painted by our artists in our studio.\nYou get a personal piece for your space.\n\nPersonal portraits. Meaningful spaces.\nWORLDART offers hand-painted oil portraits from your photos and made-to-order oil paintings on canvas.\nChoose your size and finish.\n\nCustom dimensions by quote.\nHand-painted brushwork and colours viewed on different screens can vary.\n\nShare the artwork, dimensions and destination you have in mind.\nTurn a favourite photo of your dog or cat into a hand-painted oil portrait on canvas.", "tags": "miniatures, dollhousehobby, coffeeshops", "bait": false, "type": "Carousel", "likes": 18, "comments": 2, "er": 0.71, "followers": 2829, "date": "2026-11-21", "url": "https://www.instagram.com/p/Df_SFK2lM2w/", "video": false, "ratio": 0, "score": 0.85, "status": "未处理", "x": 0.7}, {"id": "Degim4Epp-2", "tracker": "oilart competitors 竞对", "competitor": "christianchapmanart", "caption": "Remembering on his anniversary of passing last week, the fretboard mastery of the finger tapping wizard that was Edward Van Halen 🎸🙏🎸 Huge tribute portrait (144x144cm) original artwork - Like Eddie it is one of one. Dm or comment to secure this very special art piece #EddieVanHalen #vanhalen #evh #christianchapmanart", "transcript": "", "brk": "Hook类型: 情感共鸣与致敬偶像\n结构: 缅怀逝者视觉冲击 → 展示巨幅原作细节 → 引导私信留存收藏\n为什么火: 借势传奇音乐人逝世纪念日，用大尺寸独一无二的手绘原作引发粉丝强烈的情感共鸣与收藏欲望。\n改编角度: 拍摄莆田画师绘制已故宠物或传奇人物的过程，强调独一无二的手工温度，引导海外宠物主人定制专属肖像。", "my": "Turn a favorite photo of your dog or cat into a hand-painted oil portrait on canvas.\n\nMost people think custom pet portraits require complicated steps and endless design coordination. \n\nActually, it starts with a single photo and standard canvas choices.\n\nChoose your size and finish. A 30 x 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas. You can pick rolled canvas, stretched canvas, or floating frame depending on your room.\n\nShare the artwork, dimensions and destination you have in mind. Our studio in Putian paints your order by hand with traditional oil brushwork. \n\nHand-painted brushwork and colours viewed on different screens can vary. This ensures every canvas has authentic artistic texture instead of printed factory finishes.\n\nBefore, pet owners looked at blank walls wishing their favourite companion was part of the room decor. \n\nNow, you send us a clear photo and we turn it into a custom oil portrait made to order.\n\nShare the artwork, dimensions and destination you have in mind to start your custom oil painting today.", "tags": "EddieVanHalen, vanhalen, evh, christianchapmanart", "bait": false, "type": "Video", "likes": 41, "comments": 0, "er": 0.73, "followers": 5582, "date": "2026-10-15", "url": "https://www.instagram.com/p/Degim4Epp-2/", "video": true, "ratio": 0, "score": 0.73, "status": "未处理", "x": 0.9}, {"id": "DfVUeUVG1G6", "tracker": "oilart competitors 竞对", "competitor": "portraitsandminiaturesbync", "caption": "Detailed view of the aged wooden kitchen table and flour sacks inside Ronan-Jim Sévellec’s masterwork, Le Relais. Capturing the messy, lived-in charm of a busy 19th-century staging area.🤎\n\nCatch the full Le Relais Series 2 post over on the blog! Link in bio. ✨\n\n#RonanJimSevellec #LeRelais #MiniatureArt #DollhouseMiniatures #112Scale #MiniatureKitchen #MasterStudy #ShadowboxArt #MiniatureMaking #HandmadeMiniatures #MiniatureInteriors #PortraitsAndMiniaturesByNC", "transcript": "", "brk": "Hook类型: 细节特写与匠人质感展示\n结构: 微距细节展示 → 历史场景还原 → 引导点击链接\n为什么火: 极致的微观手工细节引发好奇心与视觉惊叹\n改编角度: 展示莆田画师手绘油画的笔触特写与宠物毛发细节，直击爱宠人士对质感的高标准要求", "my": "Turn a favorite photo into a hand-painted oil painting.\n\nYou think your room needs expensive decor to look meaningful.\n\nPersonal portraits make meaningful spaces.\n\nChoose your size and finish.\nA 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nTurn a favourite photo of your dog or cat into a hand-painted oil portrait on canvas.\nHand-painted brushwork and colours viewed on different screens can vary.\n\nShare the artwork, dimensions and destination you have in mind.", "tags": "RonanJimSevellec, LeRelais, MiniatureArt, DollhouseMiniatures, 112Scale, MiniatureKitchen, MasterStudy, ShadowboxArt, MiniatureMaking, HandmadeMiniatures, MiniatureInteriors, PortraitsAndMiniaturesByNC", "bait": false, "type": "Image", "likes": 20, "comments": 0, "er": 0.71, "followers": 2829, "date": "2026-11-04", "url": "https://www.instagram.com/p/DfVUeUVG1G6/", "video": false, "ratio": 0, "score": 0.71, "status": "未处理", "x": 0.6}, {"id": "Df6gdaaKmnZ", "tracker": "oilart competitors 竞对", "competitor": "christianchapmanart", "caption": "🤘🏿🤘🏿Kirk Hammett METALLICA commissioned artwork 🤘🏿🤘🏿#kirkhammett #metallica #commissionart #christianchapmanart #espguitars", "transcript": "you", "brk": "Hook类型: 名人效应与定制展示\n结构: 亮出大牌委托（Kirk Hammett） → 局部细节特写 → 成品震撼上墙\n为什么火: 利用摇滚巨星Metallica的知名度自带流量，纯手绘质感满足了粉丝对定制艺术品的幻想。\n改编角度: 拍画师一笔一画还原宠物毛发细节，配文“当Metallica吉他手找我定制，我把他的爱猫画成了摇滚油画”。", "my": "Turn a favorite photo of your dog into a hand-painted oil portrait on canvas.\n\nYou might think getting a custom oil painting of your pet takes months of waiting or costs a fortune from a gallery. \n\nActually, it starts with a simple photo from your phone.\n\nChoose your size and finish. A 30 by 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas. You can pick rolled canvas, stretched canvas, or a floating frame with black, dark wood, or light wood.\n\nShare the artwork, dimensions, and destination you have in mind. Our studio in Putian, China, will have a skilled artist paint it by hand. Hand-painted brushwork and colors viewed on different screens can vary, but every brushstroke is done by a real person.\n\nTurn a meaningful place or your room's colors into a hand-painted oil painting. Personal portraits and meaningful spaces belong on your wall, not just on your phone screen.\n\nShare the artwork, dimensions, and destination you have in mind to get started.", "tags": "kirkhammett, metallica, commissionart, christianchapmanart, espguitars", "bait": false, "type": "Video", "likes": 22, "comments": 0, "er": 0.39, "followers": 5582, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df6gdaaKmnZ/", "video": true, "ratio": 0, "score": 0.39, "status": "未处理", "x": 0.5}, {"id": "DfcxkS_TdtR", "tracker": "oilart competitors 竞对", "competitor": "portraitflip", "caption": "They didn’t know what was in the box. Then they saw their family, painted by hand.", "transcript": "MAMAKA Sure. Sweet. Lovely. What is wrong with her?", "brk": "Hook类型: 悬念与情绪反差\n结构: 递送神秘包裹 → 打开震惊反应 → 展示手绘成品\n为什么火: 利用真实的情感触动和开箱惊喜，直击对家人/宠物的爱与回忆\n改编角度: 拍摄澳洲/美国客户收到福建手绘宠物肖像的开箱惊喜，突出“纯手工”与“看到爱宠一瞬间的感动”", "my": "Turn a favorite photo of your dog or cat into a hand-painted oil portrait.\n\nMost people think custom wall art takes months to make. Or they think they need to find a famous artist to paint their pet.\n\nYou do not need to spend months waiting. You can order a hand-painted oil portrait right now.\n\nChoose your size and finish. A 30 by 40 cm modern oil portrait of one pet starts at 119 US dollars for rolled canvas.\n\nShare the artwork, dimensions and destination you have in mind. Our studio in Putian will paint your portrait by hand.\n\nHand-painted brushwork and colours viewed on different screens can vary. Every oil portrait is made to order.\n\nBefore, people kept their favorite pet photos on their phones. Now, those photos are hand-painted oil paintings hanging on the wall.\n\nShare the photo and dimensions you have in mind. Turn your favorite photo into a hand-painted oil painting.", "tags": "", "bait": false, "type": "Video", "likes": 15, "comments": 0, "er": 0.29, "followers": 5145, "date": "2026-11-07", "url": "https://www.instagram.com/p/DfcxkS_TdtR/", "video": true, "ratio": 0, "score": 0.29, "status": "未处理", "x": 1.5}, {"id": "DgdLRLyiEv4", "tracker": "oilart competitors 竞对", "competitor": "portraitflip", "caption": "Custom Hand-painted Portraits from your Photos \n\nGet a custom hand-painted portrait of your loved ones and pets from your photos, professionally painted by real artists.\n\nDelivered to your doorstep in just 14 days!", "transcript": "", "brk": "", "my": "Turn a favorite photo into a hand-painted oil painting.\n\nMost people think custom art takes months to finish and costs a fortune.\n\nThe painting you order is hand-painted.\n\nChoose your size and finish.\nA 30 × 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas.\nThe painting is made to order by hand.\nHand-painted brushwork and colours viewed on different screens can vary.\n\nShare the artwork, dimensions and destination you have in mind.\nSend us your photo to get started.", "tags": "", "bait": false, "type": "Carousel", "likes": 4, "comments": 2, "er": 0.12, "followers": 5145, "date": "2026-12-02", "url": "https://www.instagram.com/p/DgdLRLyiEv4/", "video": false, "ratio": 0, "score": 0.19, "status": "未处理", "x": 1.0}, {"id": "DgQJ2GeodfO", "tracker": "oilart competitors 竞对", "competitor": "portraitflip", "caption": "Custom Pet Portraits From Photos\n\nHand-painted by professional artists in oil, watercolor, charcoal & more. Starting at $89.\n\nOrder Now for Guaranteed Christmas Delivery + 20% OFF with code PF20", "transcript": "This has arrived. Look, I'm excited. Let me show you what's come. Oh, you ready for this? This is crazy good. So basically, you send them a photo and they will hand paint the picture. Look, Lito, you ready for this? Look at that. That's painted. Lito, that's painted as you. Look. What do you think? Look at that. Look, even the blades of grass. Look. It's unbelievable. That's better. Who needs your kids and you got this masterpiece? I get asked to review a lot of products. I get sent stuff all the time and most of the time I don't because it's just generic stuff they hash out. But this one's so unique. I'm so impressed by it. I walk in the shout out. It's called Portrait Flip. So if you know someone who's got a birthday coming up or anniversary and they're an animal lover, all you've got to do is send them a photo of the pet and they'll pull it into a lovely painting for you.", "brk": "Hook类型: 真实开箱惊喜/痛点直击\n结构: 收到包裹惊喜开箱 → 展示画作细节与宠物对比 → 给出购买推荐与场景\n为什么火: 真人实拍开箱极具信任感，宠物与手绘油画的高反差带来情绪冲击\n改编角度: 拍摄收到莆田画师手绘宠物油画的开箱，特写笔触与宠物本尊对比，主打US$119的质感。", "my": "Turn a favorite photo of your dog into a hand-painted oil portrait on canvas.\n\nMost people think custom artwork for the living room takes months to make or costs thousands of dollars. They think they need to visit a local gallery and hire someone to paint from life.\n\nActually, you just need one good digital photo on your phone.\n\nChoose your size and finish. A 30 × 40 cm modern oil portrait of one pet starts at US$119 for rolled canvas. You can pick rolled canvas, stretched canvas, or floating frame depending on your room.\n\nSend us the picture and dimensions. Our studio in Fujian paints the canvas by hand using traditional oil paint on real cotton canvas.\n\nReview the finished oil painting before it ships. Hand-painted brushwork and colours viewed on different screens can vary slightly, showing real painterly texture.\n\nBefore, pet owners kept phone pictures locked in camera rolls where nobody sees them. Now, you hang a real hand-painted canvas on the wall and look at it every day.\n\nShare the artwork, dimensions, and destination you have in mind. Go to the website and send us your pet photo to start your order today.", "tags": "", "bait": false, "type": "Video", "likes": 4, "comments": 2, "er": 0.12, "followers": 5145, "date": "2026-11-27", "url": "https://www.instagram.com/p/DgQJ2GeodfO/", "video": true, "ratio": 0, "score": 0.19, "status": "未处理", "x": 1.0}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://poywdklziyjnhjvzjasz.supabase.co';
+const ANON = 'sb_publishable_ME1NVrRTMofX1qgfVpSMEQ_PyDj-6bB';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 12:17 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [["ronanjimsevellec", 2], ["miniatureart", 2], ["dollhouseminiatures", 2], ["112scale", 2], ["miniaturemaking", 2], ["fineminiatures", 2], ["artisanminiatures", 2], ["miniaturecommunity", 2], ["shadowboxart", 2], ["masterstudy", 2]];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
