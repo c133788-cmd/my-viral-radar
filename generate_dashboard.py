@@ -27,7 +27,7 @@ SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "")  # public key, baked
 # Falls back to sensible defaults so the page still builds before they're set.
 BRAND = os.environ.get("BRAND") or "爆款雷达"
 SYNC_DAY = os.environ.get("SYNC_DAY") or "每周"
-TRACKER_LABEL = {"IG": BRAND + " 竞对"}
+TRACKER_LABEL = {"IG": BRAND + " 竞对", "XHS": BRAND + " 小红书"}
 STATUSES = ["未处理", "拍摄中", "已处理", "跳过"]
 
 # comment-bait CTA patterns — require an explicit gated keyword:
@@ -67,12 +67,31 @@ def _handle(name):
     """Normalise a competitor handle the way sync_content.py does, so the two
     scripts always agree on what '@Nike' and 'instagram.com/nike/' mean."""
     n = (name or "").strip()
+    if "xiaohongshu.com" in n:  # mirrors sync_content.xhs_handle
+        parts = [p for p in urllib.parse.urlparse(n).path.split("/") if p]
+        if len(parts) >= 3 and parts[0] == "user" and parts[1] == "profile":
+            return parts[2].lower()
+        return ""
     if "instagram.com" in n:
         parts = [p for p in urllib.parse.urlparse(n).path.split("/") if p]
         if not parts or parts[0] in ("p", "reel", "reels", "stories", "tv"):
             return ""
         n = parts[0]
     return n.lstrip("@").strip().lower()
+
+
+XHS_ID_RE = re.compile(r"^[0-9a-f]{24}$")
+
+
+def _home(r):
+    """Link for the @account name on a card."""
+    c = r.get("competitor") or ""
+    if r.get("tracker") == "XHS":
+        if XHS_ID_RE.match(c):
+            return f"https://www.xiaohongshu.com/user/profile/{c}"
+        return ("https://www.xiaohongshu.com/search_result?type=user&keyword="
+                + urllib.parse.quote(c))
+    return f"https://www.instagram.com/{c}/"
 
 
 def fetch_active_handles(key):
@@ -124,6 +143,9 @@ def normalize(r):
         "followers": r.get("followers") or 0,
         "date": r.get("post_date") or "",
         "url": r.get("post_url") or f"https://www.instagram.com/p/{post_id}/",
+        "plat": "xhs" if r.get("tracker") == "XHS" else "ig",
+        "home": _home(r),
+        "thumb": (r.get("thumbnail_url") or "") if r.get("tracker") == "XHS" else "",
         "video": bool(r.get("is_video")) or (r.get("post_type") in ("Video", "Reel")) or bool(r.get("video_url")),
         "ratio": 0,
         "score": float(r.get("viral_score") or 0),
@@ -527,7 +549,19 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       const el = e.target, pid = el.dataset.pid;
-      if (!el.querySelector('iframe')) {
+      if (el.dataset.plat === 'xhs') {
+        /* 小红书没有官方嵌入播放器:显示封面,点一下开原笔记 */
+        if (!el.querySelector('a') && el.dataset.thumb) {
+          const a = document.createElement('a');
+          a.href = el.dataset.url; a.target = '_blank'; a.rel = 'noopener';
+          a.title = '打开小红书原笔记';
+          a.style.cssText = 'position:absolute;inset:0;display:block';
+          const im = document.createElement('img');
+          im.src = el.dataset.thumb; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+          im.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+          a.appendChild(im); el.appendChild(a);
+        }
+      } else if (!el.querySelector('iframe')) {
         const f = document.createElement('iframe');
         f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
         f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
@@ -578,11 +612,12 @@ function card(d, idx) {
   const hook = lines[0] || '';
   const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
   el.innerHTML = `
-    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="embed" data-pid="${d.id}" data-plat="${d.plat || 'ig'}" data-thumb="${esc(d.thumb || '')}" data-url="${esc(d.url)}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
     <div class="meta">
       <div class="row1">
         <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
-        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <a class="who" href="${d.home}" target="_blank">@${d.competitor}</a>
+        ${d.plat === 'xhs' ? '<span class="badge">小红书</span>' : ''}
         <span class="badge">${d.type || '-'}</span>
         ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
         ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
@@ -605,7 +640,7 @@ function card(d, idx) {
         ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
         ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
         <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
-        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+        <a class="abtn" href="${d.url}" target="_blank" title="${d.plat === 'xhs' ? '打开小红书原笔记' : '打开 Instagram 原帖'}">${I('ext')}</a></div>
     </div>`;
   const capEl = el.querySelector('.cap');
   const restTxt = lines.slice(1).join('\\n');
@@ -1160,7 +1195,7 @@ function renderWork() {
   if (!shoot.length) sl.innerHTML = '<div class="none">队列是空的 — Marketer 去爆款雷达挑几条拖进「拍摄中」</div>';
   shoot.forEach(d => {
     const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = '<a class="who2" href="https://www.instagram.com/' + d.competitor + '/" target="_blank">@' + esc(d.competitor) + '</a>'
+    r.innerHTML = '<a class="who2" href="' + esc(d.home) + '" target="_blank">@' + esc(d.competitor) + '</a>'
       + ((d.x || 0) >= 2 ? '<span class="xb">×' + d.x + '</span>' : '')
       + '<span class="hookline">' + esc(firstLine(d.caption)) + '</span>'
       + '<a class="pill" href="' + d.url + '" target="_blank">' + I('ext') + '原帖</a>'
@@ -1178,7 +1213,7 @@ function renderWork() {
   picks.forEach(d => {
     const r = document.createElement('div'); r.className = 'row';
     r.innerHTML = '<span class="xb">×' + d.x + '</span>'
-      + '<a class="who2" href="https://www.instagram.com/' + d.competitor + '/" target="_blank">@' + esc(d.competitor) + '</a>'
+      + '<a class="who2" href="' + esc(d.home) + '" target="_blank">@' + esc(d.competitor) + '</a>'
       + '<span class="hookline">' + esc(firstLine(d.caption))
       + '<small>🔥' + d.score + ' · ER ' + d.er + '% · 💬' + fmt(d.comments) + '</small></span>'
       + '<a class="pill" href="' + d.url + '" target="_blank">' + I('ext') + '原帖</a>'

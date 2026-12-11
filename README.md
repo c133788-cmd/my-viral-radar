@@ -144,6 +144,22 @@ Supabase 左下角 **Settings → API Keys**,复制三样(先放记事本):
 > 💡 用的是第 4 步那把免费的 `GEMINI_API_KEY`;有 Claude key 的加 `ANTHROPIC_API_KEY` 会优先用 Claude,稿子更像人话。
 > 💡 `brand_voice.md` 一个文件管两件事:【我的生意】决定 AI 拆解的「改编角度」,整份决定「我的稿」的语气。以前设过的 `NICHE` 变量可以留着,只在没有 `brand_voice.md` 时才用到。
 
+## 📕 加小红书竞对
+
+同一个看板也能追小红书。每周一同一个 Sync Content 会先抓 IG、再抓小红书(没有小红书竞对就自动跳过,不花钱)。
+
+1. Supabase → SQL Editor,跑 `加竞对.sql` 里「小红书竞对」那段,**tracker 写 `XHS`**
+2. 账号填 **小红书号**(主页昵称下面那串数字/字母)或 **主页链接** `https://www.xiaohongshu.com/user/profile/…`。**不要填昵称**,昵称会重名
+3. Actions → Sync Content → Run workflow,跑完会自动接力转录、拆解、出网页
+
+看板上小红书的卡片会有「小红书」标签,Tracker 下拉可以只看小红书。
+
+- 用的是 Apify 上的 `zen-studio/rednote-user-profile-scraper`,不用登录小红书
+- **❤️ 数字 = 赞 + 收藏**(小红书的收藏跟点赞一样是强信号,所以合在一起算)
+- 小红书没有官方嵌入播放器:卡片显示封面,点封面开原笔记(手机上会跳小红书 App;电脑网页版可能要先登录)
+- 💰 费用比 IG 贵:每个账号每次约 US$0.03 + 每条笔记约 US$0.006。默认每个账号抓 20 条 → 每个账号每周约 US$0.15,5 个账号一个月约 US$3。想省钱就加 Variable `XHS_NOTES_LIMIT`(例:`10`)
+- Apify 免费方案这个爬虫只能**试跑 15 次、每次 1 个账号 20 条**;要正式每周抓,Apify 要升级到付费方案
+
 ## 卡住了
 
 | 现象 | 怎么办 |
