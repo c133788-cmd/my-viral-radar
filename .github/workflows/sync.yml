@@ -25,6 +25,8 @@ jobs:
       # 即使上面 IG 那步失败,这步也照跑。
       - name: Sync 小红书 competitors
         if: ${{ success() || failure() }}
+                # 小红书这步出错(例如 Apify 免费试跑用完)不算整个任务失败,IG 的转录/拆解/网页照常接力
+        continue-on-error: true
         env:
           TRACKER: XHS
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
