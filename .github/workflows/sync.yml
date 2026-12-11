@@ -21,3 +21,21 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python sync_content.py
+      # 小红书:competitors 表里 tracker = 'XHS' 的账号。一个都没有就自动跳过、不花钱。
+      # 即使上面 IG 那步失败,这步也照跑。
+      - name: Sync 小红书 competitors
+        if: ${{ success() || failure() }}
+        env:
+          TRACKER: XHS
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          XHS_NOTES_LIMIT: ${{ vars.XHS_NOTES_LIMIT }}
+          MIN_ER: ${{ vars.MIN_ER }}
+          MIN_COMMENTS: ${{ vars.MIN_COMMENTS }}
+          MIN_ENGAGE: ${{ vars.MIN_ENGAGE }}
+          OUTLIER_X: ${{ vars.OUTLIER_X }}
+          TOP_N_PER_COMP: ${{ vars.TOP_N_PER_COMP }}
+          MAX_PER_COMP: ${{ vars.MAX_PER_COMP }}
+          DAYS_BACK: ${{ vars.DAYS_BACK }}
+        run: python sync_content.py
