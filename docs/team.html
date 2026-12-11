@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="60">
+<script>
+/* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
+(function () {
+  var KEY = 'vr-theme', root = document.documentElement, pref = 'light';
+  try { pref = localStorage.getItem(KEY) || 'light'; } catch (e) {}
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function apply() {
+    var dark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-pref', pref);
+  }
+  function changed() { apply(); document.dispatchEvent(new Event('themechange')); }
+  apply();
+  window.vrTheme = {
+    get: function () { return pref; },
+    set: function (v) { pref = v; try { localStorage.setItem(KEY, v); } catch (e) {} changed(); }
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (pref === 'system') changed(); });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
+})();
+</script>
+<title>爆款雷达 · 还在加载</title>
+<style>
+  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
+  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:var(--bg);color:var(--text);text-align:center;padding:24px;
+       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
+        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  h1{font-size:23px;margin:0 0 14px;font-weight:600}
+  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
+  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
+  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style></head><body><div>
+  <div class="spin"></div>
+  <h1>你的页面还在加载中,请稍等</h1>
+  <p>第一次大约需要 20-60 分钟。</p>
+  <p>这一页会自己刷新,你可以先去忙别的。</p>
+  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
+</div></body></html>
